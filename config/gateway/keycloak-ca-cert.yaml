@@ -6,8 +6,8 @@ metadata:
 spec:
   data:
     - remoteRef:
-        key: keycloak
-        property: keycloak-ca-cert
+        key: mkcert
+        property: ca.crt
       secretKey: ca.crt
   refreshInterval: 1h0m0s
   secretStoreRef:
