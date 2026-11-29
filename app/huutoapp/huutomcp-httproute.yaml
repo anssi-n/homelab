@@ -42,7 +42,31 @@ spec:
   hostnames:
     - huutoapp.mcp.anyman.homelab
   rules:
-    - backendRefs:
+    - filters:
+        - type: CORS
+          cors:
+            allowCredentials: true
+            allowOrigins:
+              - "http://localhost:6274"
+              - "http://127.0.0.1:6274"
+            allowMethods:
+              - GET
+              - POST
+              - OPTIONS
+            allowHeaders:
+              - Origin
+              - Authorization
+              - Content-Type
+              - Accept
+              - Mcp-Session-Id
+              - Mcp-Protocol-Version
+            exposeHeaders:
+              - WWW-Authenticate
+              - Mcp-Session-Id
+              - Mcp-Protocol-Version
+              - Content-Type
+            maxAge: 86400
+      backendRefs:
         - name: huutoapp-mcp-backend
           group: agentgateway.dev
           kind: AgentgatewayBackend

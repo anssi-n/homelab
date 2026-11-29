@@ -17,6 +17,7 @@ spec:
         - issuer: "https://keycloak.anyman.homelab:8443/realms/homelab"
           audiences:
             - "http://localhost:8000"
+            - "https://huutoapp.mcp.anyman.homelab/mcp"
           jwks:
             remote:
               backendRef:
