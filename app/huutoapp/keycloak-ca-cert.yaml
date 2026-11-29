@@ -14,5 +14,5 @@ spec:
   data:
     - secretKey: ca.crt
       remoteRef:
-        key: keycloak
-        property: keycloak-ca-cert
+        key: mkcert
+        property: ca.crt
