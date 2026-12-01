@@ -3,7 +3,7 @@ kind: Kustomization
 namespace: agentgateway-system
 resources:
   - namespace.yaml
-  - oci-repository-crds.yaml
+  # - oci-repository-crds.yaml
   - oci-repository-agent-gateway.yaml
-  - helm-release-crds.yaml
+  # - helm-release-crds.yaml
   - helm-release-agent-gateway.yaml
