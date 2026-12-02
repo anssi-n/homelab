@@ -24,3 +24,10 @@ spec:
           hostPath:
             path: /etc/ssl/certs/ca-certificates.crt
             type: File
+    reportsController:
+      resources:
+        limits:
+          memory: 1Gi # was 128Mi
+        requests:
+          memory: 512Mi # was 64Mi (recommended, not required)
+          cpu: 100m # keep the chart default
