@@ -19,7 +19,13 @@ spec:
         enabled: true
       additionalLabels:
         release: kube-prometheus-stack
-    # Longhorn Manager DaemonSet
+    global:
+      tolerations:
+        - key: dedicated
+          operator: Equal
+          value: gitlab
+          effect: NoSchedule
+
     longhornManager:
       tolerations:
         - key: dedicated
@@ -27,7 +33,5 @@ spec:
           value: gitlab
           effect: NoSchedule
 
-    # System-managed components: CSI plugin, engine-image DS,
-    # instance-manager, share-manager, backing-image-manager
     defaultSettings:
-      taintToleration: "dedicated=gitlab:NoSchedule"
+      taintToleration: "dedicated=gitlab:NoSchedule" # runtime-created components
