@@ -1,0 +1,47 @@
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: gitlab-db
+  namespace: gitlab
+spec:
+  instances: 2
+  imageName: ghcr.io/cloudnative-pg/postgresql:18
+  storage:
+    storageClass: longhorn-no-replicas
+    size: 5Gi
+
+  affinity:
+    tolerations:
+      - effect: NoSchedule
+        key: dedicated
+        value: gitlab
+
+    nodeSelector:
+      dedicated: gitlab
+
+  postgresql:
+    parameters:
+      max_connections: "200"
+  bootstrap:
+    initdb:
+      database: gitlabhq_production
+      owner: gitlab
+      encoding: UTF8
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: gitlabhq-production-extensions
+  namespace: gitlab
+spec:
+  cluster:
+    name: gitlab-db
+  name: gitlabhq_production
+  owner: gitlab
+  extensions:
+    - name: amcheck
+    - name: btree_gist
+    - name: pg_trgm
+    - name: plpgsql
+    - name: pg_stat_statements

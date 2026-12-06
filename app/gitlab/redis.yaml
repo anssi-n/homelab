@@ -1,0 +1,42 @@
+---
+apiVersion: redis.redis.opstreelabs.in/v1beta2
+kind: Redis
+metadata:
+  name: gitlab-redis
+  namespace: gitlab
+spec:
+  podSecurityContext:
+    runAsUser: 1000
+    fsGroup: 1000
+  kubernetesConfig:
+    image: quay.io/opstree/redis:v8.4.2
+    imagePullPolicy: IfNotPresent
+    redisSecret:
+      name: gitlab-redis-auth
+      key: password
+    resources:
+      requests:
+        cpu: 250m
+        memory: 512Mi
+      limits:
+        cpu: "1"
+        memory: 1Gi
+  redisExporter:
+    enabled: false
+    image: none
+  storage:
+    volumeClaimTemplate:
+      spec:
+        storageClassName: longhorn-no-replicas
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 1Gi
+
+  nodeSelector:
+    dedicated: gitlab
+
+  tolerations:
+    - effect: NoSchedule
+      key: dedicated
+      value: gitlab

@@ -2,7 +2,7 @@ apiVersion: kafka.strimzi.io/v1
 kind: KafkaNodePool
 metadata:
   annotations:
-    strimzi.io/next-node-ids: '[10-100]'
+    strimzi.io/next-node-ids: "[10-100]"
   labels:
     strimzi.io/cluster: kafka-cluster
   name: broker
@@ -10,18 +10,18 @@ metadata:
 spec:
   replicas: 3
   roles:
-  - broker
+    - broker
   storage:
     class: longhorn
     size: 5G
     type: persistent-claim
-    deleteClaim: true
+    deleteClaim: false
 ---
 apiVersion: kafka.strimzi.io/v1
 kind: KafkaNodePool
 metadata:
   annotations:
-    strimzi.io/next-node-ids: '[0-9]'
+    strimzi.io/next-node-ids: "[0-9]"
   labels:
     strimzi.io/cluster: kafka-cluster
   name: controller
@@ -29,7 +29,7 @@ metadata:
 spec:
   replicas: 1
   roles:
-  - controller
+    - controller
   storage:
     class: longhorn
     size: 5G

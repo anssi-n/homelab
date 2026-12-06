@@ -1,8 +1,7 @@
----
 apiVersion: agentgateway.dev/v1alpha1
 kind: AgentgatewayPolicy
 metadata:
-  name: huutoapp-mcp-authentication
+  name: huutomcp-authn
   namespace: huutoapp
 spec:
   targetRefs:
@@ -10,54 +9,65 @@ spec:
       kind: HTTPRoute
       name: huutoapp-mcp
   traffic:
-    # Authentication – validate JWT + publish MCP Protected Resource Metadata
     jwtAuthentication:
       mode: Strict
       providers:
-        - issuer: "https://keycloak.anyman.homelab:8443/realms/homelab"
+        - issuer: https://keycloak.anyman.homelab:8443/realms/huutoapp
           audiences:
-            - "http://localhost:8000"
-            - "https://huutoapp.mcp.anyman.homelab/mcp"
+            - https://huutoapp.mcp.anyman.homelab/mcp
+            - huutomcp-resource
           jwks:
             remote:
+              cacheDuration: 5m
               backendRef:
                 group: agentgateway.dev
                 kind: AgentgatewayBackend
+                namespace: infra
                 name: keycloak-jwks
-                namespace: huutoapp
                 port: 8443
-              jwksPath: "/realms/homelab/protocol/openid-connect/certs"
-              cacheDuration: "5m"
-
-      # Enable full MCP OAuth discovery / WWW-Authenticate behaviour
+              jwksPath: /realms/huutoapp/protocol/openid-connect/certs
+          validation:
+            requiredClaims:
+              - exp
+              - sub
       mcp:
         provider: Keycloak
         resourceMetadata:
-          resource: "https://huutoapp.mcp.anyman.homelab/mcp"
+          resource: https://huutoapp.mcp.anyman.homelab/mcp
+          authorizationServers:
+            - https://keycloak.anyman.homelab:8443/realms/huutoapp
           scopesSupported:
-            - "mcp:huutoapp:public"
-            - "mcp:huutoapp:admin"
+            - public
           bearerMethodsSupported:
             - header
-            - body
-            - query
+    authorization:
+      action: Allow
+      policy:
+        matchExpressions:
+          - |
+            default(jwt.scope, "").split(" ").exists(s, s == "public")
 ---
 apiVersion: agentgateway.dev/v1alpha1
 kind: AgentgatewayPolicy
 metadata:
-  name: huutoapp-mcp-authorization
+  name: huutomcp-tool-authz
   namespace: huutoapp
 spec:
   targetRefs:
     - group: agentgateway.dev
       kind: AgentgatewayBackend
-      name: huutoapp-mcp-backend
+      name: huutomcp
   backend:
     mcp:
       authorization:
         action: Allow
         policy:
           matchExpressions:
-            - "!has(mcp.tool)"
-            - 'mcp.tool.name in ["list_titles","search_titles"] && jwt.scope.split(" ").contains("mcp:huutoapp:public")'
-            - 'mcp.tool.name in ["publish_draft_title","republish_title"] && jwt.scope.split(" ").contains("mcp:huutoapp:admin")'
+            - |
+              mcp.tool.name in ["list_titles", "search_titles"] &&
+              default(jwt.scope, "").split(" ").exists(s, s == "public")
+            - |
+              mcp.tool.name in ["publish_draft_titles", "republish_title"] &&
+              default(jwt.scope, "").split(" ").exists(s, s == "public") &&
+              default(jwt.scope, "").split(" ").exists(s, s == "admin") &&
+              default(jwt.mcp_roles, []).exists(r, r == "huutomcp-admin")
