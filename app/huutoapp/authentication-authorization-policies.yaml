@@ -22,7 +22,7 @@ spec:
               backendRef:
                 group: agentgateway.dev
                 kind: AgentgatewayBackend
-                namespace: infra
+                namespace: huutoapp
                 name: keycloak-jwks
                 port: 8443
               jwksPath: /realms/huutoapp/protocol/openid-connect/certs
