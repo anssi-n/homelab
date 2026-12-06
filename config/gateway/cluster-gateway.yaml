@@ -37,6 +37,50 @@ spec:
       kind: EnvoyProxy
       name: cluster-gateway-config
   listeners:
+    - name: gitlab-web
+      protocol: HTTPS
+      port: 443
+      hostname: gitlab.anyman.homelab
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - group: ""
+            kind: Secret
+            name: gitlab-tls
+      allowedRoutes:
+        namespaces:
+          from: Selector
+          selector:
+            matchLabels:
+              allow-cluster-gateway: "true"
+
+    - name: kas-web
+      protocol: HTTPS
+      port: 443
+      hostname: kas.anyman.homelab
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - group: ""
+            kind: Secret
+            name: gitlab-tls
+      allowedRoutes:
+        namespaces:
+          from: Selector
+          selector:
+            matchLabels:
+              allow-cluster-gateway: "true"
+
+    - name: gitlab-ssh
+      protocol: TCP
+      port: 22
+      allowedRoutes:
+        namespaces:
+          from: Selector
+          selector:
+            matchLabels:
+              allow-cluster-gateway: "true"
+
     - name: huutoapp-db
       protocol: TCP
       port: 5432

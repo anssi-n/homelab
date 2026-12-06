@@ -6,4 +6,5 @@ resources:
   - keycloak-ca-cert.yaml
   - ai-gateway.yaml
   - jenkins-clienttrafficpolicy.yaml
+  - gitlab-clienttrafficpolicies.yaml
   - cluster-gateway.yaml
