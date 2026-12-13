@@ -6,6 +6,8 @@ metadata:
 spec:
   interval: 10m
   url: oci://quay.io/jetstack/charts/trust-manager
+  ref:
+    semver: ">=v0.26.0"
   layerSelector:
     mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
     operation: copy
