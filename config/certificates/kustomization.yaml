@@ -4,4 +4,5 @@ resources:
   - internal-root-ca.yaml
   - internal-ca-issuer.yaml
   - internal-root-ca-configmap.yaml
+  - mkcert-root-ca-configmap.yaml
   - trust-manager-bundle.yaml
