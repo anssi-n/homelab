@@ -1,8 +1,13 @@
 apiVersion: source.toolkit.fluxcd.io/v1
 kind: OCIRepository
 metadata:
-  name: trust-manager
+  name: cert-manager
   namespace: cert-manager
 spec:
   interval: 10m
-  url: oci://quay.io/jetstack/charts/trust-manager
+  url: oci://quay.io/jetstack/charts/cert-manager
+  ref:
+    semver: ">=v1.19.2"
+  layerSelector:
+    mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
+    operation: copy
