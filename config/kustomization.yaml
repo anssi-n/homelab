@@ -8,3 +8,4 @@ resources:
   # - EFK-stack/
   - image-updater/
   - gateway/
+  - certificates/
