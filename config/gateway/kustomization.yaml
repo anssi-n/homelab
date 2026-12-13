@@ -8,3 +8,4 @@ resources:
   - jenkins-clienttrafficpolicy.yaml
   - gitlab-clienttrafficpolicies.yaml
   - cluster-gateway.yaml
+  - ai-gateway-internal-cert.yaml

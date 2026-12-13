@@ -55,6 +55,21 @@ spec:
       kind: AgentgatewayParameters
       name: ai-gateway-config
   listeners:
+    - name: https-mcp-internal
+      hostname: "*.infra.svc.cluster.local"
+      port: 443
+      protocol: HTTPS
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - kind: Secret
+            name: ai-gateway-internal-tls
+      allowedRoutes:
+        namespaces:
+          from: Selector
+          selector:
+            matchLabels:
+              allow-ai-gateway: "true"
     - name: https-mcp
       protocol: HTTPS
       port: 443

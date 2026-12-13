@@ -35,12 +35,20 @@ metadata:
   name: huutoapp-mcp
   namespace: huutoapp
 spec:
-  parentRefs:
-    - name: ai-gateway
-      namespace: infra
-      sectionName: https-mcp
   hostnames:
     - huutoapp.mcp.anyman.homelab
+    - huutoapp-mcp.infra.svc.cluster.local
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: ai-gateway
+      namespace: infra
+      sectionName: https-mcp
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: ai-gateway
+      namespace: infra
+      sectionName: https-mcp-internal
   rules:
     - filters:
         - type: CORS
