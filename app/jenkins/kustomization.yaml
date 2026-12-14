@@ -12,3 +12,4 @@ resources:
   - harbor-secrets.yaml
   - buildah-config.yaml
   - jenkins-volume-backup.yaml
+  - vault-dynamic-secret.yaml
