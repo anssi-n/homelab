@@ -24,6 +24,24 @@ spec:
           hostPath:
             path: /etc/ssl/certs/ca-certificates.crt
             type: File
+    admissionController:
+      extraEnvVars:
+        - name: VAULT_ADDR
+          value: "https://vault.anyman.homelab:8200"
+        - name: VAULT_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: vault-token-for-kyverno
+              key: token
+    backgroundController:
+      extraEnvVars:
+        - name: VAULT_ADDR
+          value: "https://vault.anyman.homelab:8200"
+        - name: VAULT_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: vault-token-for-kyverno
+              key: token
     reportsController:
       resources:
         limits:
