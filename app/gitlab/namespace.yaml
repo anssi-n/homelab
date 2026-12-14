@@ -5,3 +5,4 @@ metadata:
   name: gitlab
   labels:
     allow-cluster-gateway: "true"
+    internal-ca: "true"

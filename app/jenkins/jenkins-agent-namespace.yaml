@@ -5,3 +5,4 @@ metadata:
   name: jenkins-agents
   labels:
     allow-cluster-gateway: "true"
+    internal-ca: "true"
