@@ -1,16 +1,4 @@
 ---
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: cosign-public-key
-  namespace: huutoapp
-data:
-  cosign.pub: |
-    -----BEGIN PUBLIC KEY-----
-    MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEmvCysousaUreg2wJcWJOdzNzGsoq
-    1aBa3lGda2WBPgkDQXXBXfcGiWAdK1pFBKqRxhZYqpXfQaTQDExTb1aRPg==
-    -----END PUBLIC KEY-----
----
 apiVersion: policies.kyverno.io/v1
 kind: NamespacedImageValidatingPolicy
 metadata:
@@ -38,16 +26,11 @@ spec:
   matchImageReferences:
     - glob: "harbor.anyman.homelab/huutoapp/*"
 
-  variables:
-    - name: cosignKey
-      expression: >-
-        resource.Get("v1", "configmaps", "cosign-public-key").data["cosign.pub"]
-
   attestors:
     - name: cosign
       cosign:
         key:
-          expression: variables.cosignKey
+          kms: hashivault://cosign # Transit key name
 
   attestations:
     # SBOM attestation
