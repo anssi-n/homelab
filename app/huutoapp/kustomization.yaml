@@ -2,6 +2,7 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   - namespace.yaml
+  - kyverno-image-signing-policy.yaml
   - huutoapp-images-pvc.yaml
   - huutoapp-db-secret.yaml
   - cluster.yaml
@@ -15,7 +16,6 @@ resources:
   - huutoworker-deployment.yaml
   - network-policies.yaml
   - huutoapp-dynamic-db-secret.yaml
-  - kyverno-image-signing-policy.yaml
   - keycloak-ca-cert.yaml
   - huutomcp-tool-docs.yaml
   - huutomcp-configmap.yaml
