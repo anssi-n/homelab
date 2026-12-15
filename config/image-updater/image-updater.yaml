@@ -61,7 +61,7 @@ spec:
     name: huutoapi
   filterTags:
     pattern: "^(.{0,3}|[^d].*|d[^e].*|de[^v].*|dev[^-].*)$"
-  digestReflectionPolicy: IfNotPresent
+  digestReflectionPolicy: Always
   policy:
     semver:
       range: ">=0.0.1"
