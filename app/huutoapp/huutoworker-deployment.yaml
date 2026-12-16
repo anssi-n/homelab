@@ -49,7 +49,7 @@ spec:
           secret:
             secretName: huutoapp-dynamic-creds
       containers: # Image versions is updated by flux
-        - image: harbor.anyman.homelab/huutoapp/huutoworker:0.4.13@sha256:5d359397657d9227cb42693aa62992308089d0545235e5f529eaa3c38c091e01 # {"$imagepolicy": "flux-system:huutoworker"}
+        - image: harbor.anyman.homelab/huutoapp/huutoworker:0.4.18@sha256:bd478e92446753d9a1712dfa91fb59acf9b2e0385a5bffb899c8f0e75da5bd15 # {"$imagepolicy": "flux-system:huutoworker"}
           name: huutoworker
           imagePullPolicy: Always
           resources:
