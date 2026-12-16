@@ -18,31 +18,115 @@ spec:
         name: kyverno
         namespace: kyverno
   values:
-    global:
-      caCertificates:
-        volume:
-          hostPath:
-            path: /etc/ssl/certs/ca-certificates.crt
-            type: File
+    # global:
+    #   caCertificates:
+    #     volume:
+    #       hostPath:
+    #         path: /etc/ssl/certs/ca-certificates.crt
+    #         type: File
     admissionController:
+      podAnnotations:
+        # Injector
+        vault.hashicorp.com/agent-inject: "true"
+        vault.hashicorp.com/agent-configmap: "kyverno-vault-agent"
+        vault.hashicorp.com/agent-pre-populate: "true"
+        vault.hashicorp.com/agent-pre-populate-only: "false"
+
+        # Vault TLS for the injected agent containers
+        vault.hashicorp.com/tls-secret: "internal-ca-bundle"
+        vault.hashicorp.com/ca-cert: "/vault/tls/ca.crt"
+
+        # Projected SA token with audience=vault (must match the Vault role)
+        vault.hashicorp.com/agent-service-account-token-volume-name: "vault-sa-token"
+
+        # Make agent file ownership match Kyverno (65534:65534)
+        vault.hashicorp.com/agent-set-security-context: "true"
+        vault.hashicorp.com/agent-run-as-user: "65534"
+        vault.hashicorp.com/agent-run-as-group: "65534"
+
+      extraVolumes:
+        - name: trust-bundle
+          configMap:
+            name: internal-ca-bundle
+        - name: vault-sa-token
+          projected:
+            sources:
+              - serviceAccountToken:
+                  audience: vault
+                  expirationSeconds: 86400
+                  path: token
+      extraVolumeMounts:
+        - name: trust-bundle
+          mountPath: /etc/ssl/trust
+          readOnly: true
+        - name: vault-sa-token
+          mountPath: /var/run/secrets/vault
+          readOnly: true
+
       container:
         extraEnvVars:
+          - name: HOME
+            value: /vault/secrets
+          - name: SSL_CERT_FILE
+            value: /etc/ssl/trust/ca-certificates.crt
           - name: VAULT_ADDR
-            value: "https://vault.anyman.homelab:8200"
-          - name: VAULT_TOKEN
-            valueFrom:
-              secretKeyRef:
-                name: vault-token-for-kyverno
-                key: token
+            value: https://vault.anyman.homelab:8200
+          # - name: VAULT_TOKEN
+          #   valueFrom:
+          #     secretKeyRef:
+          #       name: vault-token-for-kyverno
+          #       key: token
     backgroundController:
+      podAnnotations:
+        # Injector
+        vault.hashicorp.com/agent-inject: "true"
+        vault.hashicorp.com/agent-configmap: "kyverno-vault-agent"
+        vault.hashicorp.com/agent-pre-populate: "true"
+        vault.hashicorp.com/agent-pre-populate-only: "false"
+
+        # Vault TLS for the injected agent containers
+        vault.hashicorp.com/tls-secret: "vault-ca"
+        vault.hashicorp.com/ca-cert: "/vault/tls/ca.crt"
+
+        # Projected SA token with audience=vault (must match the Vault role)
+        vault.hashicorp.com/agent-service-account-token-volume-name: "vault-sa-token"
+
+        # Make agent file ownership match Kyverno (65534:65534)
+        vault.hashicorp.com/agent-set-security-context: "true"
+        vault.hashicorp.com/agent-run-as-user: "65534"
+        vault.hashicorp.com/agent-run-as-group: "65534"
+
+      extraVolumes:
+        - name: trust-bundle
+          configMap:
+            name: internal-ca-bundle
+        - name: vault-sa-token
+          projected:
+            sources:
+              - serviceAccountToken:
+                  audience: vault
+                  expirationSeconds: 86400
+                  path: token
+      extraVolumeMounts:
+        - name: trust-bundle
+          mountPath: /etc/ssl/trust
+          readOnly: true
+        - name: vault-sa-token
+          mountPath: /var/run/secrets/vault
+          readOnly: true
+
       extraEnvVars:
+        - name: HOME
+          value: /vault/secrets
+        - name: SSL_CERT_FILE
+          value: /etc/ssl/trust/ca-certificates.crt
         - name: VAULT_ADDR
-          value: "https://vault.anyman.homelab:8200"
-        - name: VAULT_TOKEN
-          valueFrom:
-            secretKeyRef:
-              name: vault-token-for-kyverno
-              key: token
+          value: https://vault.anyman.homelab:8200
+        # - name: VAULT_TOKEN
+        #   valueFrom:
+        #     secretKeyRef:
+        #       name: vault-token-for-kyverno
+        #       key: token
     reportsController:
       resources:
         limits:

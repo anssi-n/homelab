@@ -13,3 +13,7 @@ spec:
   values:
     crds:
       enabled: true
+    secretTargets:
+      enabled: true
+      authorizedSecrets:
+        - internal-ca-bundle

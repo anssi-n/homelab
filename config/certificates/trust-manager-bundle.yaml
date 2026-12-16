@@ -17,6 +17,8 @@ spec:
   target:
     configMap:
       key: ca-certificates.crt
+    secret:
+      key: ca.crt
     namespaceSelector:
       matchLabels:
         internal-ca: "true"

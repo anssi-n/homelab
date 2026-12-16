@@ -5,4 +5,5 @@ resources:
   - namespace.yaml
   - helm-repository.yaml
   - helm-release.yaml
-  - vault-dynamic-secret.yaml
+  #  - vault-dynamic-secret.yaml
+  - vault-agent-config.yaml
