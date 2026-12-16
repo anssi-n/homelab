@@ -56,7 +56,7 @@ spec:
   targetRefs:
     - group: agentgateway.dev
       kind: AgentgatewayBackend
-      name: huutomcp
+      name: huutoapp-mcp-backend
   backend:
     mcp:
       authorization:
