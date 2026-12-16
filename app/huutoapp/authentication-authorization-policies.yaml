@@ -67,7 +67,7 @@ spec:
               mcp.tool.name in ["list_titles", "search_titles"] &&
               default(jwt.scope, "").split(" ").exists(s, s == "public")
             - |
-              mcp.tool.name in ["publish_draft_titles", "republish_title"] &&
+              mcp.tool.name in ["publish_draft_titles", "republish_title", "delete_title"] &&
               default(jwt.scope, "").split(" ").exists(s, s == "public") &&
               default(jwt.scope, "").split(" ").exists(s, s == "admin") &&
               default(jwt.mcp_roles, []).exists(r, r == "huutomcp-admin")
