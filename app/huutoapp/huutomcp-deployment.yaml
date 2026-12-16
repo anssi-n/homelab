@@ -42,7 +42,7 @@ spec:
         runAsUser: 1000
       serviceAccountName: huutomcp-sa
       containers:
-        - image: harbor.anyman.homelab/huutoapp/huutomcp:0.4.16@sha256:e5c93b8f07add26896b05ac8598985e933807388e898a01f907e66d3dcfbcc49 # {"$imagepolicy": "flux-system:huutomcp"}
+        - image: harbor.anyman.homelab/huutoapp/huutomcp:0.4.17@sha256:027cc6168c591d4e8a61352d97aca9a5936831fcbd3387e9af1114fb7db6a25e # {"$imagepolicy": "flux-system:huutomcp"}
           name: huutomcp
           imagePullPolicy: Always
           resources:
