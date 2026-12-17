@@ -37,6 +37,21 @@ spec:
       kind: EnvoyProxy
       name: cluster-gateway-config
   listeners:
+    - name: sigstore
+      protocol: HTTPS
+      port: 443
+      hostname: "*.sigstore.anyman.homelab"
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: sigstore-wildcard-tls-secret
+      allowedRoutes:
+        namespaces:
+          from: Selector
+          selector:
+            matchLabels:
+              allow-cluster-gateway: "true"
+
     - name: gitlab-web
       protocol: HTTPS
       port: 443
